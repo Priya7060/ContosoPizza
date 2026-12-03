@@ -1,0 +1,32 @@
+@host = https://localhost:7001
+
+### Get all pizzas
+GET {{host}}/pizza
+
+### Get pizza by id
+GET {{host}}/pizza/1
+
+### Create pizza
+POST {{host}}/pizza
+Content-Type: application/json
+
+{
+  "name": "Hawaii",
+  "isGlutenFree": false
+}
+
+### Update pizza
+PUT {{host}}/pizza/3
+Content-Type: application/json
+
+{
+  "id": 3,
+  "name": "Hawaiian",
+  "isGlutenFree": false
+}
+
+### Delete pizza
+DELETE {{host}}/pizza/3
+
+### Not found test
+GET {{host}}/pizza/99
