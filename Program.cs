@@ -7,8 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+// EF Core + SQL Server
 builder.Services.AddDbContext<PizzaContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("PizzaDb")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("PizzaDb")));
 
 builder.Services.AddScoped<PizzaService>();
 
